@@ -1,0 +1,362 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -----------------------------------------------------------
+   AutoForge AI — Global Styles
+   Theme: Retro-Futurism Terminal (dark + terminal green accent)
+----------------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --af-bg: #0a0a0a;
+    --af-surface: #121212;
+    --af-surface-2: #18181b;
+    --af-border: rgba(0, 255, 65, 0.15);
+    --af-border-strong: rgba(0, 255, 65, 0.4);
+    --af-green: #00ff41;
+    --af-green-hover: #33ff67;
+    --af-green-muted: rgba(0, 255, 65, 0.1);
+    --af-cyan: #00e5ff;
+    --af-amber: #ff9500;
+    --af-danger: #ff3b30;
+    --af-text: #ffffff;
+    --af-text-secondary: #a1a1aa;
+    --af-text-muted: #71717a;
+}
+
+html,
+body,
+#root {
+    background: var(--af-bg);
+    color: var(--af-text);
+}
+
+body {
+    margin: 0;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background:
+        radial-gradient(
+            1200px 600px at 10% -10%,
+            rgba(0, 255, 65, 0.08),
+            transparent 60%
+        ),
+        radial-gradient(
+            900px 500px at 110% 10%,
+            rgba(0, 229, 255, 0.05),
+            transparent 60%
+        ),
+        var(--af-bg);
+    min-height: 100vh;
+}
+
+/* grain overlay */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.45;
+    mix-blend-mode: overlay;
+    z-index: 1;
+}
+
+#root {
+    position: relative;
+    z-index: 2;
+}
+
+code,
+.font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.font-heading {
+    font-family: 'Chivo', 'IBM Plex Sans', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+/* ---------- utility helpers ---------- */
+.af-border {
+    border: 1px solid var(--af-border);
+}
+.af-border-strong {
+    border: 1px solid var(--af-border-strong);
+}
+
+.af-card {
+    background: var(--af-surface);
+    border: 1px solid var(--af-border);
+    border-radius: 2px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+.af-card:hover {
+    border-color: var(--af-border-strong);
+    box-shadow: 0 0 22px rgba(0, 255, 65, 0.08);
+}
+
+.af-glass {
+    background: rgba(10, 10, 10, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.af-scanlines {
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 65, 0.04) 2px,
+        rgba(0, 255, 65, 0.04) 3px
+    );
+}
+
+.af-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--af-border);
+    color: var(--af-green);
+    background: var(--af-green-muted);
+    border-radius: 2px;
+}
+.af-chip.danger {
+    color: var(--af-danger);
+    border-color: rgba(255, 59, 48, 0.3);
+    background: rgba(255, 59, 48, 0.08);
+}
+.af-chip.amber {
+    color: var(--af-amber);
+    border-color: rgba(255, 149, 0, 0.3);
+    background: rgba(255, 149, 0, 0.08);
+}
+.af-chip.cyan {
+    color: var(--af-cyan);
+    border-color: rgba(0, 229, 255, 0.3);
+    background: rgba(0, 229, 255, 0.08);
+}
+.af-chip.muted {
+    color: var(--af-text-muted);
+    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* buttons */
+.af-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 12px;
+    padding: 10px 18px;
+    border-radius: 2px;
+    border: 1px solid var(--af-border-strong);
+    background: var(--af-green);
+    color: #000;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.2s ease;
+}
+.af-btn:hover:not(:disabled) {
+    background: var(--af-green-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 0 24px rgba(0, 255, 65, 0.35);
+}
+.af-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.af-btn.ghost {
+    background: transparent;
+    color: var(--af-green);
+    border: 1px solid var(--af-border-strong);
+}
+.af-btn.ghost:hover:not(:disabled) {
+    background: var(--af-green-muted);
+    box-shadow: none;
+}
+
+.af-btn.danger {
+    background: transparent;
+    color: var(--af-danger);
+    border: 1px solid rgba(255, 59, 48, 0.4);
+}
+.af-btn.danger:hover:not(:disabled) {
+    background: rgba(255, 59, 48, 0.1);
+    box-shadow: none;
+}
+
+.af-btn.sm {
+    padding: 6px 12px;
+    font-size: 11px;
+}
+
+/* inputs */
+.af-input,
+.af-textarea {
+    width: 100%;
+    font-family: 'JetBrains Mono', monospace;
+    background: #0d0d0d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--af-text);
+    padding: 12px 14px;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    font-size: 14px;
+}
+.af-input:focus,
+.af-textarea:focus {
+    border-color: var(--af-green);
+    box-shadow: 0 0 0 2px rgba(0, 255, 65, 0.15);
+}
+.af-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* typography helpers */
+.af-overline {
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 11px;
+    color: var(--af-text-muted);
+}
+
+/* sidebar link */
+.af-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--af-text-secondary);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: all 0.15s ease;
+}
+.af-nav-link:hover {
+    color: var(--af-green);
+    background: rgba(255, 255, 255, 0.02);
+}
+.af-nav-link.active {
+    color: var(--af-green);
+    background: var(--af-green-muted);
+    border-left-color: var(--af-green);
+}
+
+/* score bar */
+.af-score-bar {
+    position: relative;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+    border-radius: 1px;
+}
+.af-score-bar > span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, var(--af-green), var(--af-cyan));
+    transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* blinking caret for terminal vibes */
+.af-caret::after {
+    content: '_';
+    color: var(--af-green);
+    animation: af-blink 1s steps(2, end) infinite;
+    margin-left: 2px;
+}
+@keyframes af-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+    background: #222;
+    border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #2f2f2f;
+}
+
+/* selection */
+::selection {
+    background: rgba(0, 255, 65, 0.3);
+    color: #fff;
+}
+
+/* loader */
+.af-loader {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(0, 255, 65, 0.2);
+    border-top-color: var(--af-green);
+    border-radius: 50%;
+    animation: af-spin 0.8s linear infinite;
+}
+@keyframes af-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* subtle fade-in for lists */
+.af-fade-in {
+    animation: af-fade 0.35s ease both;
+}
+@keyframes af-fade {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* link default color */
+a {
+    color: var(--af-green);
+}
+
+/* reset base heading */
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Chivo', 'IBM Plex Sans', sans-serif;
+    letter-spacing: -0.02em;
+}

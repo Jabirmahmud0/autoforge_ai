@@ -1,0 +1,128 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) + Retro-Futurism Terminal",
+  "brand_name": "AutoForge AI",
+  "typography": {
+    "font_family": {
+      "heading": "Chivo",
+      "body": "IBM Plex Sans",
+      "monospace": "JetBrains Mono"
+    },
+    "scales": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-black",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl tracking-tight font-bold",
+      "h4": "text-lg sm:text-xl font-semibold",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm",
+      "code": "text-sm font-mono tracking-tight",
+      "overline": "text-xs font-mono uppercase tracking-[0.2em]"
+    }
+  },
+  "colors": {
+    "background": "#0A0A0A",
+    "surface": "#121212",
+    "surface_glass": "rgba(10, 10, 10, 0.7)",
+    "border": "rgba(0, 255, 65, 0.15)",
+    "primary": "#00FF41",
+    "primary_hover": "#33FF67",
+    "primary_muted": "rgba(0, 255, 65, 0.1)",
+    "secondary": "#00E5FF",
+    "warning": "#FF9500",
+    "danger": "#FF3B30",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#A1A1AA",
+    "text_muted": "#71717A"
+  },
+  "tailwind_config_extensions": {
+    "colors": {
+      "brand": {
+        "green": "#00FF41",
+        "cyan": "#00E5FF",
+        "amber": "#FF9500",
+        "obsidian": "#0A0A0A",
+        "surface": "#121212"
+      }
+    },
+    "fontFamily": {
+      "sans": ["IBM Plex Sans", "sans-serif"],
+      "heading": ["Chivo", "sans-serif"],
+      "mono": ["JetBrains Mono", "monospace"]
+    },
+    "backgroundImage": {
+      "scanlines": "repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0, 255, 65, 0.05) 1px, rgba(0, 255, 65, 0.05) 2px)"
+    }
+  },
+  "layout": {
+    "navigation": "Asymmetric Left-Rail Sidebar (w-64) fixed, with main content area using generous padding (p-8 to p-12).",
+    "grid_system": "Bento 'Control Room' Grid for dashboards (grid-cols-1 md:grid-cols-3 lg:grid-cols-4). Tight gaps (gap-4 or gap-6).",
+    "containers": "All containers that have borders must use generous internal padding (p-6).",
+    "spacing_scale": "Use p-6, p-8, p-12 aggressively to prevent visual clutter."
+  },
+  "surfaces": {
+    "cards": "Flat solid background (#121212), sharp edges (rounded-none or max rounded-sm), 1px solid border (border-brand-green/20). Hover state: border darkens or glows (border-brand-green/50 shadow-[0_0_15px_rgba(0,255,65,0.1)]).",
+    "glass_panels": "For sticky headers or floating score cards: bg-brand-obsidian/80 backdrop-blur-xl border border-white/10.",
+    "buttons": "Pill or sharp-edged. Primary CTA: bg-brand-green text-black font-mono font-bold hover:bg-[#33FF67]. Secondary: bg-transparent border border-brand-green/40 text-brand-green hover:bg-brand-green/10."
+  },
+  "motion": {
+    "interactions": "Hover states on all interactive elements. Buttons lift slightly (-translate-y-0.5).",
+    "data_reveals": "Count-up animations for scores (0 to 1). Staggered fade-in for list items in the Interactions Log.",
+    "sparklines": "Draw-in animation for SVG paths."
+  },
+  "components": {
+    "navigation": {
+      "style": "Vertical left rail. Links are font-mono text-sm text-text_secondary hover:text-brand-green. Active link has a left border 2px solid brand-green and bg-brand-green/5.",
+      "implementation": "Custom HTML/Tailwind sidebar."
+    },
+    "playground": {
+      "style": "Split view: Left is Query Input (Shadcn Textarea, heavily styled with monospace, dark bg, green border on focus). Right is LLM Response + Live Scores.",
+      "score_cards": "Glassmorphism panels (bg-black/60 backdrop-blur-lg) floating over a subtle scanline background. Large monospace numbers (text-4xl text-brand-green) for Relevance, Accuracy, Coherence.",
+      "metadata": "Overline text format (uppercase tracking-widest text-xs text-text_muted) for Latency, Token Count, Prompt Version."
+    },
+    "interactions_log": {
+      "style": "Dense tabular or feed list. Cardless rows with border-b border-white/5.",
+      "filtering": "Shadcn Select & Dropdown menus, customized with dark backgrounds and green active states."
+    },
+    "ab_test_runner": {
+      "style": "Head-to-head split view. Left vs Right comparison. Winning version highlighted with brand-green border glow, losing version muted.",
+      "progress": "High saturation progress bars."
+    },
+    "dataset_builder": {
+      "style": "Terminal-style code block for JSONL preview. One-click export button (primary style)."
+    },
+    "metrics_dashboard": {
+      "libraries": "Recharts",
+      "style": "Charts must use transparent backgrounds. Lines use brand-green (#00FF41) and secondary cyan (#00E5FF). Tooltips must be dark with sharp green borders."
+    }
+  },
+  "icons_and_assets": {
+    "library": "@phosphor-icons/react",
+    "installation": "yarn add @phosphor-icons/react recharts",
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://images.unsplash.com/photo-1771930629966-3c6fb074bded?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwyfHxkYXJrJTIwdGVjaCUyMGFic3RyYWN0JTIwZ3JlZW4lMjBncmlkfGVufDB8fHx8MTc3Njg4OTgyNHww&ixlib=rb-4.1.0&q=85",
+        "description": "Green abstract grid pattern with dark background for the Landing page hero section."
+      },
+      {
+        "category": "avatar_1",
+        "url": "https://images.unsplash.com/photo-1740252117012-bb53ad05e370?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwzfHxkZXZlbG9wZXIlMjBhdmF0YXJ8ZW58MHx8fHwxNzc2ODg5ODE5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "User avatar for the top right corner."
+      }
+    ]
+  },
+  "accessibility": {
+    "contrast": "Ensure green text (#00FF41) on black (#0A0A0A) passes APCA contrast.",
+    "testing_attributes": "All interactive elements MUST include a data-testid attribute in kebab-case."
+  },
+  "instructions_to_main_agent": [
+    "Install required dependencies: yarn add @phosphor-icons/react recharts framer-motion clsx tailwind-merge",
+    "Update tailwind.config.js with the provided extensions (colors, fonts, scanlines background).",
+    "Add imports for IBM Plex Sans, Chivo, and JetBrains Mono from Google Fonts in index.html or global css.",
+    "Implement the layout with a fixed Left Sidebar and a responsive main content area.",
+    "For the Metrics Dashboard, use Recharts for Line Chart (avg score), Histogram (score distribution), Bar Chart (version comparison), Area Chart (dataset growth), and Donut Chart (feedback ratio).",
+    "Ensure the Playground section has live updating count-up animations for the evaluation scores.",
+    "Do NOT use pure #000000, use the specified #0A0A0A for background.",
+    "Apply data-testid to all buttons, links, and forms."
+  ]
+}
