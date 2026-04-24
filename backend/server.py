@@ -22,7 +22,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, ConfigDict
 
 from google import genai
-from google.genai import types
+from google.genai import types, errors
 
 # ------------------------------------------------------------
 # Setup
@@ -32,12 +32,12 @@ load_dotenv(ROOT_DIR / ".env")
 
 MONGO_URL = os.environ["MONGO_URL"]
 DB_NAME = os.environ["DB_NAME"]
-GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY", os.environ.get("EMERGENT_LLM_KEY", ""))
+GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY", os.environ.get("GEMINI_API_KEY", os.environ.get("AUTOFORGE_LLM_KEY", "")))
 # Initialize GenAI Client
 genai_client = genai.Client(api_key=GOOGLE_API_KEY)
 
-GEN_MODEL = "gemini-1.5-flash"
-JUDGE_MODEL = "gemini-1.5-flash"
+GEN_MODEL = "gemini-3-flash-preview"
+JUDGE_MODEL = "gemini-3-flash-preview"
 
 import certifi
 
@@ -190,12 +190,26 @@ async def generate_response(query: str, system_prompt: str) -> str:
             contents=query,
             config=types.GenerateContentConfig(
                 system_instruction=system_prompt,
+                safety_settings=[
+                    types.SafetySetting(category="HARM_CATEGORY_HARASSMENT", threshold="BLOCK_NONE"),
+                    types.SafetySetting(category="HARM_CATEGORY_HATE_SPEECH", threshold="BLOCK_NONE"),
+                    types.SafetySetting(category="HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold="BLOCK_NONE"),
+                    types.SafetySetting(category="HARM_CATEGORY_DANGEROUS_CONTENT", threshold="BLOCK_NONE"),
+                ]
             ),
         )
+        if not response.text:
+            raise ValueError("Model returned an empty response (possibly blocked by safety filters).")
         return response.text.strip()
+    except errors.ClientError as e:
+        if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+            log.warning(f"Quota exceeded: {e}")
+            raise HTTPException(status_code=429, detail="Gemini API Quota exceeded. Please try again in a few minutes.")
+        log.error(f"Generation client error: {e}")
+        raise HTTPException(status_code=502, detail=f"Gemini API error: {str(e)}")
     except Exception as e:
         log.error(f"Generation failed: {e}")
-        return "ERROR: Failed to generate response."
+        raise HTTPException(status_code=500, detail=f"Failed to generate response: {str(e)}")
 
 
 JUDGE_SYSTEM = (
@@ -241,6 +255,12 @@ async def evaluate_response(query: str, response: str) -> Scores:
             contents=judge_query,
             config=types.GenerateContentConfig(
                 system_instruction=JUDGE_SYSTEM,
+                safety_settings=[
+                    types.SafetySetting(category="HARM_CATEGORY_HARASSMENT", threshold="BLOCK_NONE"),
+                    types.SafetySetting(category="HARM_CATEGORY_HATE_SPEECH", threshold="BLOCK_NONE"),
+                    types.SafetySetting(category="HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold="BLOCK_NONE"),
+                    types.SafetySetting(category="HARM_CATEGORY_DANGEROUS_CONTENT", threshold="BLOCK_NONE"),
+                ]
             ),
         )
         data = _parse_judge_json(raw.text)
@@ -248,6 +268,11 @@ async def evaluate_response(query: str, response: str) -> Scores:
         acc = _clip(data.get("accuracy", 0))
         coh = _clip(data.get("coherence", 0))
         rationale = str(data.get("rationale", ""))[:500]
+    except errors.ClientError as e:
+        log.warning(f"Judge API error: {e}")
+        # For judge, we can return neutral scores instead of failing the whole request
+        rel = acc = coh = 0.5
+        rationale = f"Judge call failed (API Error: {str(e)}). Default neutral scores applied."
     except Exception as e:
         log.warning(f"Judge parse failed, defaulting. Error: {e}")
         rel = acc = coh = 0.5
@@ -316,9 +341,11 @@ async def generate(req: GenerateRequest):
         prompt = await get_active_prompt()
 
     t0 = time.time()
+    # This might raise HTTPException
     response_text = await generate_response(req.query, prompt["content"])
     latency_ms = int((time.time() - t0) * 1000)
 
+    # Evaluate the successful response
     scores = await evaluate_response(req.query, response_text)
 
     interaction = Interaction(
@@ -509,9 +536,16 @@ async def ab_test_run(req: ABTestRequest):
 
 async def _gen_and_score(query: str, prompt: dict) -> Interaction:
     t0 = time.time()
-    resp = await generate_response(query, prompt["content"])
-    latency = int((time.time() - t0) * 1000)
-    scores = await evaluate_response(query, resp)
+    try:
+        resp = await generate_response(query, prompt["content"])
+        latency = int((time.time() - t0) * 1000)
+        scores = await evaluate_response(query, resp)
+    except HTTPException as e:
+        # For A/B testing internal calls, we return a failed interaction instead of crashing the batch
+        resp = f"ERROR: {e.detail}"
+        latency = int((time.time() - t0) * 1000)
+        scores = Scores(relevance=0, accuracy=0, coherence=0, overall=0, rationale=f"Failed: {e.detail}")
+
     interaction = Interaction(
         query=query,
         response=resp,

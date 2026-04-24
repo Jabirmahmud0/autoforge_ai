@@ -6,7 +6,7 @@ Build AutoForge AI — a production-grade **self-improving LLM system / LLMOps p
 `User Query → LLM Output → Evaluation (LLM-as-judge) → Feedback Storage → Dataset Builder → Optimization Engine → Updated Prompt → Deploy → Repeat`
 
 ## User Choices
-- **LLM**: Gemini (gemini-2.5-flash) via Emergent Universal Key
+- **LLM**: Gemini (gemini-3-flash-preview) 
 - **Stack**: React + FastAPI + MongoDB (env-native)
 - **Scope**: Core MVP loop (no fine-tuning)
 - **Auth**: None (single-user dev tool)
@@ -19,7 +19,7 @@ Build AutoForge AI — a production-grade **self-improving LLM system / LLMOps p
 
 ## Architecture
 - **Backend**: FastAPI single-file (`backend/server.py`), routes under `/api`
-- **LLM layer**: `google-generativeai` → Gemini 1.5 Flash (generation + judge)
+- **LLM layer**: `google-genai` → Gemini 3 Flash Preview (generation + judge)
 - **DB**: MongoDB collections `prompts`, `interactions`, `ab_tests`
 - **Frontend**: React 19, React Router, Recharts, Framer Motion, Phosphor icons, custom Tailwind terminal theme
 
@@ -30,7 +30,7 @@ Build AutoForge AI — a production-grade **self-improving LLM system / LLMOps p
 4. Prompt version registry with activate / diff / A/B testing
 5. Dataset builder: filter high-quality (≥ threshold OR upvoted, exclude down-voted), dedupe, export as JSONL
 6. Metrics dashboard: trend line, distribution histogram, prompt comparison bars, dataset growth, feedback ratio
-7. System latency < 5s (target); typical 3–5s per generate call on Gemini 2.5 Flash
+7. System latency < 5s (target); typical 3–5s per generate call on Gemini 3 Flash Preview
 
 ## Implemented (2026-01)
 - **Backend** (`/api`): `/`, `/health`, `/generate`, `/regenerate/{id}`, `/feedback`, `/interactions` (+ filters), `/interactions/{id}`, `/prompts` CRUD + `/activate`, `/ab-test/run`, `/ab-test/history`, `/datasets/preview`, `/datasets/export` (JSONL stream), `/metrics`, `/metrics/trends`, `/metrics/prompt-comparison`
